@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - <%= cv.name %></title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><%= cv.name %></h1>
+      <h3><%= cv.title %></h3>
+    </header>
+
+    <section class="contact">
+      <h2>Địa Chỉ</h2>
+      <p>Điện thoại: <%= cv.contact.phone %></p>
+      <p>Email: <%= cv.contact.email %></p>
+      <p>Địa chỉ: <%= cv.contact.address %></p>
+      <p>LinkedIn: <a href="https://<%= cv.contact.linkedin %>"><%= cv.contact.linkedin %></a></p>
+      <p>GitHub: <a href="https://<%= cv.contact.github %>"><%= cv.contact.github %></a></p>
+    </section>
+
+    <section class="profile">
+      <h2>Hồ Sơ</h2>
+      <p><%= cv.profile %></p>
+    </section>
+
+    <section class="education">
+      <h2>Học Vấn</h2>
+      <% cv.education.forEach(edu => { %>
+        <p><strong><%= edu.institution %></strong> (<%= edu.duration %>) - GPA: <%= edu.gpa %></p>
+      <% }) %>
+    </section>
+
+    <section class="skills">
+      <h2>Kỹ Năng</h2>
+      <ul>
+        <% cv.skills.forEach(skill => { %>
+          <li><%= skill %></li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="languages">
+      <h2>Ngôn Ngữ</h2>
+      <ul>
+        <% cv.languages.forEach(lang => { %>
+          <li><%= lang %></li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="hobbies">
+      <h2>Sở Thích</h2>
+      <ul>
+        <% cv.hobbies.forEach(hobby => { %>
+          <li><%= hobby %></li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="experience">
+      <h2>Kinh Nghiệm</h2>
+      <% cv.experience.forEach(exp => { %>
+        <h3><%= exp.role %> (<%= exp.duration %>)</h3>
+        <ul>
+          <% exp.tasks.forEach(task => { %>
+            <li><%= task %></li>
+          <% }) %>
+        </ul>
+      <% }) %>
+    </section>
+
+    <section class="projects">
+      <h2>Dự Án</h2>
+      <% cv.projects.forEach(project => { %>
+        <h3><%= project.name %></h3>
+        <p><strong>Mô tả:</strong> <%= project.description %></p>
+        <p><strong>Công nghệ:</strong> <%= project.technologies %></p>
+        <p><strong>Kết quả:</strong> <%= project.result %></p>
+        <% if (project.link) { %>
+          <p><strong>Link:</strong> <a href="https://<%= project.link %>"><%= project.link %></a></p>
+        <% } %>
+      <% }) %>
+    </section>
+
+    <section class="activities">
+      <h2>Hoạt động & Thành tích</h2>
+      <ul>
+        <% cv.activities.forEach(activity => { %>
+          <li><%= activity %></li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="certificates">
+      <h2>Chứng chỉ</h2>
+      <ul>
+        <% cv.certificates.forEach(cert => { %>
+          <li><%= cert %></li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
